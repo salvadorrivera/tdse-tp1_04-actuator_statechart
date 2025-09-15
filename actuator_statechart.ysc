@@ -1,0 +1,245 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<xmi:XMI xmi:version="2.0" xmlns:xmi="http://www.omg.org/XMI" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance" xmlns:notation="http://www.eclipse.org/gmf/runtime/1.0.2/notation" xmlns:sgraph="http://www.yakindu.org/sct/sgraph/2.0.0">
+  <sgraph:Statechart xmi:id="_2xtYwJHGEfCvK9ymRy0-nA" specification="// Use the event driven execution model.&#xA;// Switch to cycle based behavior&#xA;// by specifying '@CycleBased(200)'.&#xA;@EventDriven&#xA;&#xA;// Use @SuperSteps(yes) to enable&#xA;// super step semantics.&#xA;@SuperSteps(no)&#xD;&#xA;&#xA;&#xA;interface:&#xA;&#x9;// Define events and variables here. &#xA;&#x9;// Use CTRL + Space for content assist.&#xA;&#x9;in event EV_ACT_CLOSE_BARRIER&#xA;&#x9;in event EV_ACT_OPEN_BARRIER&#xA;&#x9;var tick : integer" name="Statechart">
+    <regions xmi:id="_2xt_05HGEfCvK9ymRy0-nA" name="main region">
+      <vertices xsi:type="sgraph:Entry" xmi:id="_2xt_1JHGEfCvK9ymRy0-nA">
+        <outgoingTransitions xmi:id="_2xt_1ZHGEfCvK9ymRy0-nA" target="_2xt_1pHGEfCvK9ymRy0-nA"/>
+      </vertices>
+      <vertices xsi:type="sgraph:State" xmi:id="_2xt_1pHGEfCvK9ymRy0-nA" name="ST_ACT_XX_OPENED_BARRIER" incomingTransitions="_2xt_1ZHGEfCvK9ymRy0-nA _1LAj4JHKEfCvK9ymRy0-nA _aBoGUJHLEfCvK9ymRy0-nA">
+        <outgoingTransitions xmi:id="_2xt_2ZHGEfCvK9ymRy0-nA" specification="EV_ACT_CLOSE_BARRIER&#xD;&#xA;/tick=3" target="_2xt_4JHGEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_aBoGUJHLEfCvK9ymRy0-nA" specification="EV_ACT_OPEN_BARRIER" target="_2xt_1pHGEfCvK9ymRy0-nA"/>
+      </vertices>
+      <vertices xsi:type="sgraph:State" xmi:id="_2xt_4JHGEfCvK9ymRy0-nA" name="ST_ACT_XX_CLOSING_BARRIER" incomingTransitions="_2xt_2ZHGEfCvK9ymRy0-nA _yYQk4JHJEfCvK9ymRy0-nA _FQZTEJHLEfCvK9ymRy0-nA">
+        <outgoingTransitions xmi:id="_yYQk4JHJEfCvK9ymRy0-nA" specification="EV_ACT_CLOSE_BARRIER[tick>0]/tick--" target="_2xt_4JHGEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_JxUWAJHKEfCvK9ymRy0-nA" specification="EV_ACT_OPEN_BARRIER&#xD;&#xA;/tick=3&#xD;&#xA;" target="_JxKlAJHKEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_eXHVUJHKEfCvK9ymRy0-nA" specification="EV_ACT_CLOSE_BARRIER[tick==0]" target="_eXAAkJHKEfCvK9ymRy0-nA"/>
+      </vertices>
+      <vertices xsi:type="sgraph:State" xmi:id="_JxKlAJHKEfCvK9ymRy0-nA" name="ST_ACT_XX_OPENING_BARRIER" incomingTransitions="_JxUWAJHKEfCvK9ymRy0-nA _thzW0JHKEfCvK9ymRy0-nA _kIlIMJHLEfCvK9ymRy0-nA">
+        <outgoingTransitions xmi:id="_thzW0JHKEfCvK9ymRy0-nA" specification="EV_ACT_OPEN_BARRIER[tick>0]&#xD;&#xA;/tick --" target="_JxKlAJHKEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_1LAj4JHKEfCvK9ymRy0-nA" specification="EV_ACT_OPEN_BARRIER[tick==0]" target="_2xt_1pHGEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_FQZTEJHLEfCvK9ymRy0-nA" specification="EV_ACT_CLOSE_BARRIER/tick=3" target="_2xt_4JHGEfCvK9ymRy0-nA"/>
+      </vertices>
+      <vertices xsi:type="sgraph:State" xmi:id="_eXAAkJHKEfCvK9ymRy0-nA" specification="" name="ST_ACT_XX_CLOSED_BARRIER" incomingTransitions="_eXHVUJHKEfCvK9ymRy0-nA _RmbboJHLEfCvK9ymRy0-nA">
+        <outgoingTransitions xmi:id="_RmbboJHLEfCvK9ymRy0-nA" specification="EV_ACT_CLOSE_BARRIER" target="_eXAAkJHKEfCvK9ymRy0-nA"/>
+        <outgoingTransitions xmi:id="_kIlIMJHLEfCvK9ymRy0-nA" specification="EV_ACT_OPEN_BARRIER/tick=3" target="_JxKlAJHKEfCvK9ymRy0-nA"/>
+      </vertices>
+    </regions>
+  </sgraph:Statechart>
+  <notation:Diagram xmi:id="_2xt_75HGEfCvK9ymRy0-nA" type="org.yakindu.sct.ui.editor.editor.StatechartDiagramEditor" element="_2xtYwJHGEfCvK9ymRy0-nA" measurementUnit="Pixel">
+    <children xmi:id="_2xt_8JHGEfCvK9ymRy0-nA" type="Region" element="_2xt_05HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_2xt_8ZHGEfCvK9ymRy0-nA" type="RegionName">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_2xt_8pHGEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_2xt_85HGEfCvK9ymRy0-nA"/>
+      </children>
+      <children xsi:type="notation:Shape" xmi:id="_2xt_9JHGEfCvK9ymRy0-nA" type="RegionCompartment" fontName="Verdana" lineColor="4210752">
+        <children xmi:id="_2xt_9ZHGEfCvK9ymRy0-nA" type="Entry" element="_2xt_1JHGEfCvK9ymRy0-nA">
+          <children xmi:id="_2xt_9pHGEfCvK9ymRy0-nA" type="BorderItemLabelContainer">
+            <children xsi:type="notation:DecorationNode" xmi:id="_2xt_95HGEfCvK9ymRy0-nA" type="BorderItemLabel">
+              <styles xsi:type="notation:ShapeStyle" xmi:id="_2xt_-JHGEfCvK9ymRy0-nA"/>
+              <layoutConstraint xsi:type="notation:Location" xmi:id="_2xt_-ZHGEfCvK9ymRy0-nA"/>
+            </children>
+            <styles xsi:type="notation:ShapeStyle" xmi:id="_2xt_-pHGEfCvK9ymRy0-nA" fontName="Verdana" lineColor="4210752"/>
+            <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xt_-5HGEfCvK9ymRy0-nA"/>
+          </children>
+          <styles xsi:type="notation:ShapeStyle" xmi:id="_2xt__JHGEfCvK9ymRy0-nA" fontName="Verdana" fillColor="0" lineColor="16777215"/>
+          <styles xsi:type="notation:NamedStyle" xmi:id="_2xt__ZHGEfCvK9ymRy0-nA" name="allowColors"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xt__pHGEfCvK9ymRy0-nA" x="53" y="14" width="15" height="15"/>
+        </children>
+        <children xmi:id="_2xt__5HGEfCvK9ymRy0-nA" type="State" element="_2xt_1pHGEfCvK9ymRy0-nA">
+          <children xsi:type="notation:DecorationNode" xmi:id="_2xuAAJHGEfCvK9ymRy0-nA" type="StateName">
+            <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAAZHGEfCvK9ymRy0-nA"/>
+            <layoutConstraint xsi:type="notation:Location" xmi:id="_2xuAApHGEfCvK9ymRy0-nA"/>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_2xuAA5HGEfCvK9ymRy0-nA" type="StateTextCompartment">
+            <children xsi:type="notation:Shape" xmi:id="_2xuABJHGEfCvK9ymRy0-nA" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+              <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuABZHGEfCvK9ymRy0-nA"/>
+            </children>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_2xuABpHGEfCvK9ymRy0-nA" type="StateFigureCompartment"/>
+          <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAB5HGEfCvK9ymRy0-nA" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+          <styles xsi:type="notation:FontStyle" xmi:id="_2xuACJHGEfCvK9ymRy0-nA"/>
+          <styles xsi:type="notation:BooleanValueStyle" xmi:id="_2xuACZHGEfCvK9ymRy0-nA" name="isHorizontal" booleanValue="true"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuACpHGEfCvK9ymRy0-nA" x="103" y="40" width="234" height="53"/>
+        </children>
+        <children xmi:id="_2xuAC5HGEfCvK9ymRy0-nA" type="State" element="_2xt_4JHGEfCvK9ymRy0-nA">
+          <children xsi:type="notation:DecorationNode" xmi:id="_2xuADJHGEfCvK9ymRy0-nA" type="StateName">
+            <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuADZHGEfCvK9ymRy0-nA"/>
+            <layoutConstraint xsi:type="notation:Location" xmi:id="_2xuADpHGEfCvK9ymRy0-nA"/>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_2xuAD5HGEfCvK9ymRy0-nA" type="StateTextCompartment">
+            <children xsi:type="notation:Shape" xmi:id="_2xuAEJHGEfCvK9ymRy0-nA" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+              <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAEZHGEfCvK9ymRy0-nA"/>
+            </children>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_2xuAEpHGEfCvK9ymRy0-nA" type="StateFigureCompartment"/>
+          <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAE5HGEfCvK9ymRy0-nA" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+          <styles xsi:type="notation:FontStyle" xmi:id="_2xuAFJHGEfCvK9ymRy0-nA"/>
+          <styles xsi:type="notation:BooleanValueStyle" xmi:id="_2xuAFZHGEfCvK9ymRy0-nA" name="isHorizontal" booleanValue="true"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAFpHGEfCvK9ymRy0-nA" x="122" y="297" width="234" height="53"/>
+        </children>
+        <children xmi:id="_JxR5wJHKEfCvK9ymRy0-nA" type="State" element="_JxKlAJHKEfCvK9ymRy0-nA">
+          <children xsi:type="notation:DecorationNode" xmi:id="_JxR5xJHKEfCvK9ymRy0-nA" type="StateName">
+            <styles xsi:type="notation:ShapeStyle" xmi:id="_JxR5xZHKEfCvK9ymRy0-nA"/>
+            <layoutConstraint xsi:type="notation:Location" xmi:id="_JxR5xpHKEfCvK9ymRy0-nA"/>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_JxR5x5HKEfCvK9ymRy0-nA" type="StateTextCompartment">
+            <children xsi:type="notation:Shape" xmi:id="_JxR5yJHKEfCvK9ymRy0-nA" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+              <layoutConstraint xsi:type="notation:Bounds" xmi:id="_JxR5yZHKEfCvK9ymRy0-nA"/>
+            </children>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_JxR5ypHKEfCvK9ymRy0-nA" type="StateFigureCompartment"/>
+          <styles xsi:type="notation:ShapeStyle" xmi:id="_JxR5wZHKEfCvK9ymRy0-nA" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+          <styles xsi:type="notation:FontStyle" xmi:id="_JxR5wpHKEfCvK9ymRy0-nA"/>
+          <styles xsi:type="notation:BooleanValueStyle" xmi:id="_JxSg0JHKEfCvK9ymRy0-nA" name="isHorizontal" booleanValue="true"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_JxR5w5HKEfCvK9ymRy0-nA" x="623" y="176" width="234" height="53"/>
+        </children>
+        <children xmi:id="_eXDq8JHKEfCvK9ymRy0-nA" type="State" element="_eXAAkJHKEfCvK9ymRy0-nA">
+          <children xsi:type="notation:DecorationNode" xmi:id="_eXDq9JHKEfCvK9ymRy0-nA" type="StateName">
+            <styles xsi:type="notation:ShapeStyle" xmi:id="_eXDq9ZHKEfCvK9ymRy0-nA"/>
+            <layoutConstraint xsi:type="notation:Location" xmi:id="_eXDq9pHKEfCvK9ymRy0-nA"/>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_eXDq95HKEfCvK9ymRy0-nA" type="StateTextCompartment">
+            <children xsi:type="notation:Shape" xmi:id="_eXESAJHKEfCvK9ymRy0-nA" type="StateTextCompartmentExpression" fontName="Verdana" lineColor="4210752">
+              <layoutConstraint xsi:type="notation:Bounds" xmi:id="_eXESAZHKEfCvK9ymRy0-nA"/>
+            </children>
+          </children>
+          <children xsi:type="notation:Compartment" xmi:id="_eXESApHKEfCvK9ymRy0-nA" type="StateFigureCompartment"/>
+          <styles xsi:type="notation:ShapeStyle" xmi:id="_eXDq8ZHKEfCvK9ymRy0-nA" fontName="Verdana" fillColor="15720400" lineColor="12632256"/>
+          <styles xsi:type="notation:FontStyle" xmi:id="_eXDq8pHKEfCvK9ymRy0-nA"/>
+          <styles xsi:type="notation:BooleanValueStyle" xmi:id="_eXESA5HKEfCvK9ymRy0-nA" name="isHorizontal" booleanValue="true"/>
+          <layoutConstraint xsi:type="notation:Bounds" xmi:id="_eXDq85HKEfCvK9ymRy0-nA" x="664" y="297" width="233" height="45"/>
+        </children>
+        <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAF5HGEfCvK9ymRy0-nA"/>
+      </children>
+      <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAGJHGEfCvK9ymRy0-nA" fontName="Verdana" fillColor="16448250" lineColor="12632256"/>
+      <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAGZHGEfCvK9ymRy0-nA" x="116" width="1040" height="524"/>
+    </children>
+    <children xsi:type="notation:Shape" xmi:id="_2xuAGpHGEfCvK9ymRy0-nA" type="StatechartText" fontName="Verdana" lineColor="4210752">
+      <children xsi:type="notation:DecorationNode" xmi:id="_2xuAG5HGEfCvK9ymRy0-nA" type="StatechartName">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAHJHGEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_2xuAHZHGEfCvK9ymRy0-nA"/>
+      </children>
+      <children xsi:type="notation:Shape" xmi:id="_2xuAHpHGEfCvK9ymRy0-nA" type="StatechartTextExpression" fontName="Verdana" lineColor="4210752">
+        <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAH5HGEfCvK9ymRy0-nA"/>
+      </children>
+      <layoutConstraint xsi:type="notation:Bounds" xmi:id="_2xuAIJHGEfCvK9ymRy0-nA" x="10" y="10" width="200" height="400"/>
+    </children>
+    <styles xsi:type="notation:BooleanValueStyle" xmi:id="_2xuAIZHGEfCvK9ymRy0-nA" name="inlineDefinitionSection"/>
+    <styles xsi:type="notation:DiagramStyle" xmi:id="_2xuAIpHGEfCvK9ymRy0-nA"/>
+    <edges xmi:id="_2xuAI5HGEfCvK9ymRy0-nA" type="Transition" element="_2xt_1ZHGEfCvK9ymRy0-nA" source="_2xt_9ZHGEfCvK9ymRy0-nA" target="_2xt__5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_2xuAJJHGEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuAJZHGEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_2xuAJpHGEfCvK9ymRy0-nA" x="5" y="11"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_2xuAJ5HGEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_2xuAKJHGEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_2xuAKZHGEfCvK9ymRy0-nA" points="[6, 1, -154, -44]$[53, 1, -107, -44]$[53, 19, -107, -26]"/>
+    </edges>
+    <edges xmi:id="_2xuAKpHGEfCvK9ymRy0-nA" type="Transition" element="_2xt_2ZHGEfCvK9ymRy0-nA" source="_2xt__5HGEfCvK9ymRy0-nA" target="_2xuAC5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_2xuAK5HGEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_2xuALJHGEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_2xuALZHGEfCvK9ymRy0-nA" x="-69" y="-84"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_2xuALpHGEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_2xuAL5HGEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_2xuAMJHGEfCvK9ymRy0-nA" points="[-136, 41, -26, -214]$[-136, 245, -26, -10]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_2xuAMZHGEfCvK9ymRy0-nA" id="(0.7241379310344828,0.22641509433962265)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_2xuAMpHGEfCvK9ymRy0-nA" id="(0.1724137931034483,0.18867924528301888)"/>
+    </edges>
+    <edges xmi:id="_yYTBIJHJEfCvK9ymRy0-nA" type="Transition" element="_yYQk4JHJEfCvK9ymRy0-nA" source="_2xuAC5HGEfCvK9ymRy0-nA" target="_2xuAC5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_yYTBJJHJEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_yYTBJZHJEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_yYTBJpHJEfCvK9ymRy0-nA" x="-102" y="-22"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_yYTBIZHJEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_yYTBI5HJEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_yYTBIpHJEfCvK9ymRy0-nA" points="[-179, 0, -176, 0]$[-179, 22, -176, 22]$[-240, 22, -237, 22]$[-240, -27, -237, -27]$[-218, -27, -215, -27]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_yYXSkJHJEfCvK9ymRy0-nA" id="(0.9316239316239316,1.0)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_yYXSkZHJEfCvK9ymRy0-nA" id="(0.9188034188034188,1.0)"/>
+    </edges>
+    <edges xmi:id="_JxVkIJHKEfCvK9ymRy0-nA" type="Transition" element="_JxUWAJHKEfCvK9ymRy0-nA" source="_2xuAC5HGEfCvK9ymRy0-nA" target="_JxR5wJHKEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_JxVkJJHKEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_JxVkJZHKEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_JxVkJpHKEfCvK9ymRy0-nA" x="31" y="24"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_JxVkIZHKEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_JxVkI5HKEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_JxVkIpHKEfCvK9ymRy0-nA" points="[19, -26, -482, 95]$[19, -104, -482, 17]$[384, -104, -117, 17]"/>
+    </edges>
+    <edges xmi:id="_eXIjcJHKEfCvK9ymRy0-nA" type="Transition" element="_eXHVUJHKEfCvK9ymRy0-nA" source="_2xuAC5HGEfCvK9ymRy0-nA" target="_eXDq8JHKEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_eXIjdJHKEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_eXIjdZHKEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_eXIjdpHKEfCvK9ymRy0-nA" x="-5" y="21"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_eXIjcZHKEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_eXIjc5HKEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_eXIjcpHKEfCvK9ymRy0-nA" points="[117, 6, -420, 6]$[425, 6, -112, 6]"/>
+    </edges>
+    <edges xmi:id="_th6rkJHKEfCvK9ymRy0-nA" type="Transition" element="_thzW0JHKEfCvK9ymRy0-nA" source="_JxR5wJHKEfCvK9ymRy0-nA" target="_JxR5wJHKEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_th6rlJHKEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_th6rlZHKEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_th6rlpHKEfCvK9ymRy0-nA" x="27" y="25"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_th6rkZHKEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_th6rk5HKEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_th6rkpHKEfCvK9ymRy0-nA" points="[0, 2, 0, 0]$[62, 2, 62, 0]$[62, -51, 62, -53]$[-58, -51, -58, -53]$[-58, -37, -58, -39]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_th8gwJHKEfCvK9ymRy0-nA" id="(1.0,0.6981132075471698)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_th9H0JHKEfCvK9ymRy0-nA" id="(1.0,0.7358490566037735)"/>
+    </edges>
+    <edges xmi:id="_1LByAJHKEfCvK9ymRy0-nA" type="Transition" element="_1LAj4JHKEfCvK9ymRy0-nA" source="_JxR5wJHKEfCvK9ymRy0-nA" target="_2xt__5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_1LByBJHKEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_1LByBZHKEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_1LByBpHKEfCvK9ymRy0-nA" x="39" y="19"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_1LByAZHKEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_1LByA5HKEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_1LByApHKEfCvK9ymRy0-nA" points="[0, 0, 345, 114]$[-331, -115, 14, -1]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_1LEOQJHKEfCvK9ymRy0-nA" id="(0.19230769230769232,0.0)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_1LEOQZHKEfCvK9ymRy0-nA" id="(0.9401709401709402,0.41509433962264153)"/>
+    </edges>
+    <edges xmi:id="_FQkSMJHLEfCvK9ymRy0-nA" type="Transition" element="_FQZTEJHLEfCvK9ymRy0-nA" source="_JxR5wJHKEfCvK9ymRy0-nA" target="_2xuAC5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_FQkSNJHLEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_FQkSNZHLEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_FQkSNpHLEfCvK9ymRy0-nA" x="-3" y="10"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_FQkSMZHLEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_FQkSM5HLEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_FQkSMpHLEfCvK9ymRy0-nA" points="[0, -6, 420, -103]$[-385, -6, 35, -103]$[-385, 89, 35, -8]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_FQmHYJHLEfCvK9ymRy0-nA" id="(0.0,0.6037735849056604)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_FQmHYZHLEfCvK9ymRy0-nA" id="(0.05982905982905983,0.018867924528301886)"/>
+    </edges>
+    <edges xmi:id="_RmdQ0JHLEfCvK9ymRy0-nA" type="Transition" element="_RmbboJHLEfCvK9ymRy0-nA" source="_eXDq8JHKEfCvK9ymRy0-nA" target="_eXDq8JHKEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_RmdQ1JHLEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_RmdQ1ZHLEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_RmdQ1pHLEfCvK9ymRy0-nA" x="25" y="-16"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_RmdQ0ZHLEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_RmdQ05HLEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_RmdQ0pHLEfCvK9ymRy0-nA" points="[109, -14, 107, -14]$[171, -14, 169, -14]$[171, 51, 169, 51]$[51, 51, 49, 51]$[51, 0, 49, 0]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_RmfGAJHLEfCvK9ymRy0-nA" id="(0.5321888412017167,1.0)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_RmfGAZHLEfCvK9ymRy0-nA" id="(0.5407725321888412,1.0)"/>
+    </edges>
+    <edges xmi:id="_aBrwsJHLEfCvK9ymRy0-nA" type="Transition" element="_aBoGUJHLEfCvK9ymRy0-nA" source="_2xt__5HGEfCvK9ymRy0-nA" target="_2xt__5HGEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_aBrwtJHLEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_aBrwtZHLEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_aBrwtpHLEfCvK9ymRy0-nA" x="-14" y="-12"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_aBrwsZHLEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_aBrws5HLEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_aBrwspHLEfCvK9ymRy0-nA" points="[-117, -37, -117, -37]$[-117, -68, -117, -68]$[-58, -68, -58, -68]$[-58, -37, -58, -37]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_aBtl4JHLEfCvK9ymRy0-nA" id="(1.0,0.6981132075471698)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_aBtl4ZHLEfCvK9ymRy0-nA" id="(1.0,0.6981132075471698)"/>
+    </edges>
+    <edges xmi:id="_kItrEJHLEfCvK9ymRy0-nA" type="Transition" element="_kIlIMJHLEfCvK9ymRy0-nA" source="_eXDq8JHKEfCvK9ymRy0-nA" target="_JxR5wJHKEfCvK9ymRy0-nA">
+      <children xsi:type="notation:DecorationNode" xmi:id="_kItrFJHLEfCvK9ymRy0-nA" type="TransitionExpression">
+        <styles xsi:type="notation:ShapeStyle" xmi:id="_kItrFZHLEfCvK9ymRy0-nA"/>
+        <layoutConstraint xsi:type="notation:Location" xmi:id="_kItrFpHLEfCvK9ymRy0-nA" x="3" y="109"/>
+      </children>
+      <styles xsi:type="notation:ConnectorStyle" xmi:id="_kItrEZHLEfCvK9ymRy0-nA" routing="Rectilinear" lineColor="4210752"/>
+      <styles xsi:type="notation:FontStyle" xmi:id="_kItrE5HLEfCvK9ymRy0-nA" fontName="Verdana"/>
+      <bendpoints xsi:type="notation:RelativeBendpoints" xmi:id="_kItrEpHLEfCvK9ymRy0-nA" points="[-2, 0, 0, 79]$[-27, -68, -25, 11]"/>
+      <sourceAnchor xsi:type="notation:IdentityAnchor" xmi:id="_kIwHUJHLEfCvK9ymRy0-nA" id="(0.1888412017167382,0.0)"/>
+      <targetAnchor xsi:type="notation:IdentityAnchor" xmi:id="_kIwHUZHLEfCvK9ymRy0-nA" id="(0.3547008547008547,0.7924528301886793)"/>
+    </edges>
+  </notation:Diagram>
+</xmi:XMI>
